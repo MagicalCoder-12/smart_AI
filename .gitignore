@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+backend/data/
+backend/tests/.test_data/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+
+# Generated verification databases
+fixtures/results/data/
+fixtures/results/*.db
+fixtures/results/*.db-*
+
+# Secrets
+.env
+*.local
+
+# OS
+Thumbs.db
+.DS_Store

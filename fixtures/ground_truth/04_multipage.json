@@ -1,0 +1,43 @@
+{
+  "filename": "04_multipage.pdf",
+  "fields": {
+    "vendor": "Stellar IT Services Ltd",
+    "supplier_vat": "GB555666777",
+    "invoice_number": "INV-2024-004",
+    "invoice_date": "2024-04-14",
+    "due_date": "2024-05-14",
+    "po_reference": null,
+    "currency": "GBP",
+    "subtotal": 2400.0,
+    "tax": 480.0,
+    "grand_total": 2880.0
+  },
+  "line_items": [
+    {
+      "description": "Laptops",
+      "quantity": 2,
+      "unit_price": 800.0,
+      "total": 1600.0
+    },
+    {
+      "description": "Docks",
+      "quantity": 2,
+      "unit_price": 150.0,
+      "total": 300.0
+    },
+    {
+      "description": "Support hours",
+      "quantity": 10,
+      "unit_price": 50.0,
+      "total": 500.0
+    }
+  ],
+  "expected_verdict": "safe_to_approve",
+  "expected_flags": {
+    "ambiguous_dates": [],
+    "injection": false,
+    "handwritten": false,
+    "duplicate": false
+  },
+  "note": "Line items span two pages; text from both pages must be combined."
+}

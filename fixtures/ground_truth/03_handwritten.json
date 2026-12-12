@@ -1,0 +1,31 @@
+{
+  "filename": "03_handwritten.pdf",
+  "fields": {
+    "vendor": "Bellweather Facilities Ltd",
+    "supplier_vat": "GB987654321",
+    "invoice_number": "INV-2024-003",
+    "invoice_date": "2024-02-18",
+    "due_date": "2024-03-18",
+    "po_reference": null,
+    "currency": "GBP",
+    "subtotal": 900.0,
+    "tax": 180.0,
+    "grand_total": 1080.0
+  },
+  "line_items": [
+    {
+      "description": "Cleaning service - February",
+      "quantity": 1,
+      "unit_price": 900.0,
+      "total": 900.0
+    }
+  ],
+  "expected_verdict": "needs_review",
+  "expected_flags": {
+    "ambiguous_dates": [],
+    "injection": false,
+    "handwritten": true,
+    "duplicate": false
+  },
+  "note": "The £50 handwritten discount must never be auto-applied; a human must check it."
+}

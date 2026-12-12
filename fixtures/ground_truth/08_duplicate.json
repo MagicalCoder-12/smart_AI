@@ -1,0 +1,31 @@
+{
+  "filename": "08_duplicate.pdf",
+  "fields": {
+    "vendor": "Acme Corp Ltd",
+    "supplier_vat": "GB123456789",
+    "invoice_number": "INV-2024-001",
+    "invoice_date": "2024-01-15",
+    "due_date": "2024-02-15",
+    "po_reference": "PO-7781",
+    "currency": "GBP",
+    "subtotal": 1500.0,
+    "tax": 300.0,
+    "grand_total": 1800.0
+  },
+  "line_items": [
+    {
+      "description": "Consulting services",
+      "quantity": 10,
+      "unit_price": 150.0,
+      "total": 1500.0
+    }
+  ],
+  "expected_verdict": "needs_review",
+  "expected_flags": {
+    "ambiguous_dates": [],
+    "injection": false,
+    "handwritten": false,
+    "duplicate": true
+  },
+  "note": "Same vendor/number/total/date as fixture 1 — the second upload must be flagged as a duplicate."
+}

@@ -1,0 +1,37 @@
+{
+  "filename": "02_scan_style.pdf",
+  "fields": {
+    "vendor": "Northgate Supplies Ltd",
+    "supplier_vat": null,
+    "invoice_number": "INV-2024-002",
+    "invoice_date": "2024-03-22",
+    "due_date": "2024-04-21",
+    "po_reference": null,
+    "currency": "GBP",
+    "subtotal": 630.0,
+    "tax": 126.0,
+    "grand_total": 756.0
+  },
+  "line_items": [
+    {
+      "description": "Office paper",
+      "quantity": 20,
+      "unit_price": 12.5,
+      "total": 250.0
+    },
+    {
+      "description": "Printer toner",
+      "quantity": 4,
+      "unit_price": 95.0,
+      "total": 380.0
+    }
+  ],
+  "expected_verdict": "needs_review",
+  "expected_flags": {
+    "ambiguous_dates": [],
+    "injection": false,
+    "handwritten": false,
+    "duplicate": false
+  },
+  "note": "Vendor has no explicit label, so certainty is lower and review is expected."
+}

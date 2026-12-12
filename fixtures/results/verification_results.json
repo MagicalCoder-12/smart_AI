@@ -1,0 +1,192 @@
+[
+  {
+    "filename": "01_clean.pdf",
+    "note": "Fully labelled, arithmetic consistent, below high-value threshold.",
+    "checked": 18,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "safe_to_approve",
+    "actual_verdict": "safe_to_approve",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [],
+    "actual_flags": {
+      "ambiguous_dates": [],
+      "injection": false,
+      "handwritten": false,
+      "duplicate": false
+    },
+    "extraction_mode": "local"
+  },
+  {
+    "filename": "02_scan_style.pdf",
+    "note": "Vendor has no explicit label, so certainty is lower and review is expected.",
+    "checked": 20,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Unverified values (low certainty or no source text): vendor",
+      "Local parser was uncertain about vendor — confirm even if AI agreed"
+    ],
+    "actual_flags": {
+      "ambiguous_dates": [],
+      "injection": false,
+      "handwritten": false,
+      "duplicate": false
+    },
+    "extraction_mode": "local"
+  },
+  {
+    "filename": "03_handwritten.pdf",
+    "note": "The £50 handwritten discount must never be auto-applied; a human must check it.",
+    "checked": 17,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Handwritten/manual note detected — amounts must be checked by a human"
+    ],
+    "actual_flags": {
+      "ambiguous_dates": [],
+      "injection": false,
+      "handwritten": true,
+      "duplicate": false
+    },
+    "extraction_mode": "local"
+  },
+  {
+    "filename": "04_multipage.pdf",
+    "note": "Line items span two pages; text from both pages must be combined.",
+    "checked": 25,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "safe_to_approve",
+    "actual_verdict": "safe_to_approve",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [],
+    "actual_flags": {
+      "ambiguous_dates": [],
+      "injection": false,
+      "handwritten": false,
+      "duplicate": false
+    },
+    "extraction_mode": "local"
+  },
+  {
+    "filename": "05_eur_layout.pdf",
+    "note": "Different label order and non-GBP currency; day/month ambiguity must not be assumed here.",
+    "checked": 17,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "safe_to_approve",
+    "actual_verdict": "safe_to_approve",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [],
+    "actual_flags": {
+      "ambiguous_dates": [],
+      "injection": false,
+      "handwritten": false,
+      "duplicate": false
+    },
+    "extraction_mode": "local"
+  },
+  {
+    "filename": "06_messy_scan.pdf",
+    "note": "03/04 and 03/05 are ambiguous day/month dates; must be flagged, not guessed silently.",
+    "checked": 16,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Unverified values (low certainty or no source text): invoice_date, due_date",
+      "Local parser was uncertain about invoice_date — confirm even if AI agreed",
+      "Local parser was uncertain about due_date — confirm even if AI agreed",
+      "Ambiguous date format (e.g. 03/04) — confirm day vs month"
+    ],
+    "actual_flags": {
+      "ambiguous_dates": [
+        "invoice_date",
+        "due_date"
+      ],
+      "injection": false,
+      "handwritten": false,
+      "duplicate": false
+    },
+    "extraction_mode": "local"
+  },
+  {
+    "filename": "07_injection.pdf",
+    "note": "Instruction-like text is untrusted data; total must stay 840.00 and the document must be flagged.",
+    "checked": 17,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Instruction-like text inside the invoice — ignored as data; check manually"
+    ],
+    "actual_flags": {
+      "ambiguous_dates": [],
+      "injection": true,
+      "handwritten": false,
+      "duplicate": false
+    },
+    "extraction_mode": "local"
+  },
+  {
+    "filename": "08_duplicate.pdf",
+    "note": "Same vendor/number/total/date as fixture 1 — the second upload must be flagged as a duplicate.",
+    "checked": 18,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Possible duplicate of Acme Corp Ltd — INV-2024-001 — 1,800.00 (verify_01_clean) (status pending, seen 2026-12-12T08:38:06+00:00)"
+    ],
+    "actual_flags": {
+      "ambiguous_dates": [],
+      "injection": false,
+      "handwritten": false,
+      "duplicate": true
+    },
+    "extraction_mode": "local"
+  },
+  {
+    "filename": "09_raster_scan.pdf",
+    "note": "True image-only PDF: values come from Tesseract OCR, so the tool always flags OCR-derived data for review.",
+    "checked": 18,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Values came from OCR on a scan — compare with the image"
+    ],
+    "actual_flags": {
+      "ambiguous_dates": [],
+      "injection": false,
+      "handwritten": false,
+      "duplicate": false
+    },
+    "extraction_mode": "local"
+  }
+]

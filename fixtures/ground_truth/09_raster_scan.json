@@ -1,0 +1,31 @@
+{
+  "filename": "09_raster_scan.pdf",
+  "fields": {
+    "vendor": "Harborview Office Ltd",
+    "supplier_vat": "GB222333444",
+    "invoice_number": "INV-2024-009",
+    "invoice_date": "2024-06-16",
+    "due_date": "2024-07-16",
+    "po_reference": "PO-9009",
+    "currency": "GBP",
+    "subtotal": 300.0,
+    "tax": 60.0,
+    "grand_total": 360.0
+  },
+  "line_items": [
+    {
+      "description": "Stationery",
+      "quantity": 12,
+      "unit_price": 25.0,
+      "total": 300.0
+    }
+  ],
+  "expected_verdict": "needs_review",
+  "expected_flags": {
+    "ambiguous_dates": [],
+    "injection": false,
+    "handwritten": false,
+    "duplicate": false
+  },
+  "note": "True image-only PDF: values come from Tesseract OCR, so the tool always flags OCR-derived data for review."
+}

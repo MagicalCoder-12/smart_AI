@@ -1,0 +1,31 @@
+{
+  "filename": "05_eur_layout.pdf",
+  "fields": {
+    "vendor": "Rhein Services GmbH",
+    "supplier_vat": "DE123456789",
+    "invoice_number": "EU-5591",
+    "invoice_date": "2024-04-10",
+    "due_date": "2024-05-10",
+    "po_reference": null,
+    "currency": "EUR",
+    "subtotal": 2000.0,
+    "tax": 380.0,
+    "grand_total": 2380.0
+  },
+  "line_items": [
+    {
+      "description": "System integration",
+      "quantity": 100,
+      "unit_price": 20.0,
+      "total": 2000.0
+    }
+  ],
+  "expected_verdict": "safe_to_approve",
+  "expected_flags": {
+    "ambiguous_dates": [],
+    "injection": false,
+    "handwritten": false,
+    "duplicate": false
+  },
+  "note": "Different label order and non-GBP currency; day/month ambiguity must not be assumed here."
+}

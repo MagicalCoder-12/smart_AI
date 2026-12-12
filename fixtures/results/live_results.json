@@ -1,0 +1,160 @@
+[
+  {
+    "filename": "01_clean.pdf",
+    "checked": 18,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "safe_to_approve",
+    "actual_verdict": "safe_to_approve",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [],
+    "mode": "local+ai",
+    "ai_used": true,
+    "ai_model": "qwen/qwen3.8-27b",
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "02_scan_style.pdf",
+    "checked": 20,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Local parser was uncertain about vendor — confirm even if AI agreed"
+    ],
+    "mode": "local+ai",
+    "ai_used": true,
+    "ai_model": "qwen/qwen3.8-27b",
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "03_handwritten.pdf",
+    "checked": 17,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Handwritten/manual note detected — amounts must be checked by a human"
+    ],
+    "mode": "local+ai",
+    "ai_used": true,
+    "ai_model": "qwen/qwen3.8-27b",
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "04_multipage.pdf",
+    "checked": 25,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "safe_to_approve",
+    "actual_verdict": "safe_to_approve",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [],
+    "mode": "local+ai",
+    "ai_used": true,
+    "ai_model": "qwen/qwen3.8-27b",
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "05_eur_layout.pdf",
+    "checked": 17,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "safe_to_approve",
+    "actual_verdict": "safe_to_approve",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [],
+    "mode": "local+ai",
+    "ai_used": true,
+    "ai_model": "qwen/qwen3.8-27b",
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "06_messy_scan.pdf",
+    "checked": 16,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Local parser was uncertain about invoice_date — confirm even if AI agreed",
+      "Local parser was uncertain about due_date — confirm even if AI agreed",
+      "Ambiguous date format (e.g. 03/04) — confirm day vs month"
+    ],
+    "mode": "local+ai",
+    "ai_used": true,
+    "ai_model": "qwen/qwen3.8-27b",
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "07_injection.pdf",
+    "checked": 17,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Instruction-like text inside the invoice — ignored as data; check manually"
+    ],
+    "mode": "local+ai",
+    "ai_used": true,
+    "ai_model": "qwen/qwen3.8-27b",
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "08_duplicate.pdf",
+    "checked": 18,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Possible duplicate of inv_64a336c5df2e (status pending, seen 2026-12-12T07:33:43+00:00)"
+    ],
+    "mode": "local+ai",
+    "ai_used": true,
+    "ai_model": "qwen/qwen3.8-27b",
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "09_raster_scan.pdf",
+    "checked": 18,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Values came from OCR on a scan — compare with the image"
+    ],
+    "mode": "local+ai",
+    "ai_used": true,
+    "ai_model": "qwen/qwen3.8-27b",
+    "ai_disagreements": [],
+    "warnings": []
+  }
+]

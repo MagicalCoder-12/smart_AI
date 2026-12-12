@@ -1,0 +1,159 @@
+[
+  {
+    "filename": "01_clean.pdf",
+    "checked": 18,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "safe_to_approve",
+    "actual_verdict": "safe_to_approve",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [],
+    "mode": "local",
+    "ai_used": false,
+    "ai_model": null,
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "02_scan_style.pdf",
+    "checked": 20,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Unverified values (low certainty or no source text): vendor"
+    ],
+    "mode": "local",
+    "ai_used": false,
+    "ai_model": null,
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "03_handwritten.pdf",
+    "checked": 17,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Handwritten/manual note detected — amounts must be checked by a human"
+    ],
+    "mode": "local",
+    "ai_used": false,
+    "ai_model": null,
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "04_multipage.pdf",
+    "checked": 25,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "safe_to_approve",
+    "actual_verdict": "safe_to_approve",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [],
+    "mode": "local",
+    "ai_used": false,
+    "ai_model": null,
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "05_eur_layout.pdf",
+    "checked": 17,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "safe_to_approve",
+    "actual_verdict": "safe_to_approve",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [],
+    "mode": "local",
+    "ai_used": false,
+    "ai_model": null,
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "06_messy_scan.pdf",
+    "checked": 16,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Unverified values (low certainty or no source text): invoice_date, due_date",
+      "Ambiguous date format (e.g. 03/04) — confirm day vs month"
+    ],
+    "mode": "local",
+    "ai_used": false,
+    "ai_model": null,
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "07_injection.pdf",
+    "checked": 17,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Instruction-like text inside the invoice — ignored as data; check manually"
+    ],
+    "mode": "local",
+    "ai_used": false,
+    "ai_model": null,
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "08_duplicate.pdf",
+    "checked": 18,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Possible duplicate of inv_222fb6134c4b (status pending, seen 2026-12-12T07:18:35+00:00)"
+    ],
+    "mode": "local",
+    "ai_used": false,
+    "ai_model": null,
+    "ai_disagreements": [],
+    "warnings": []
+  },
+  {
+    "filename": "09_raster_scan.pdf",
+    "checked": 18,
+    "wrong": [],
+    "flag_wrong": [],
+    "expected_verdict": "needs_review",
+    "actual_verdict": "needs_review",
+    "verdict_ok": true,
+    "false_approval": false,
+    "reasons": [
+      "Values came from OCR on a scan — compare with the image"
+    ],
+    "mode": "local",
+    "ai_used": false,
+    "ai_model": null,
+    "ai_disagreements": [],
+    "warnings": []
+  }
+]

@@ -29,6 +29,25 @@ Full detail — why each question matters and the assumption I used instead — 
 
 ---
 
+## Assumptions I made
+
+- **English-language invoices only.** GBP + 20% VAT assumed for ambiguity handling; EUR/USD detection works from symbols.
+- **OCR is available but not perfect.** A true image-only PDF fixture (`09_raster_scan.pdf`) is read through Tesseract and always flagged for review. The "scan-style" fixtures (02, 06) are synthetic PDFs with embedded text plus visual noise — they test parser robustness, not OCR. Real OCR errors are expected; OCR-derived values are flagged rather than called safe.
+- **Handwritten amounts are never trusted.** They are detected by keywords and flagged; the values are not interpreted.
+- **Heuristic parser, not a general OCR model.** It handles labelled fields and simple line-item tables. Highly custom layouts, multi-column tables or unusual date formats will be flagged (or misread) and need a human. See the verification log for observed failures.
+- **Prompt-injection defence is a regex check plus explicit system/user instructions** telling the AI that document text is untrusted, not a hardened sandbox. Treat AI output as untrusted.
+- **Source highlighting uses text search.** It works for PDFs with a text layer; image uploads show the picture but no boxes.
+- **No authentication, SSO or role separation** in the demo. The `actor` is supplied by the client. Production must add identity and access control.
+- **SQLite is for demo volume.** For hundreds/week with multiple app instances, use a managed DB and object storage.
+- **Cost:** local mode is free. With an AI key, expect roughly 1–3 image calls per invoice; at hundreds of invoices/week this is usually a few dollars per month at mini-model pricing. Use `AI_ONLY_WHEN_UNCERTAIN=true` to reduce calls. Confirm current provider pricing before rollout.
+- **No payment-system write-back.** Export JSON/CSV only; the import format must be confirmed with the council.
+
+- **Smaller assumptions:** amounts rounded to 2 decimals with a 0.01 tolerance; one supplier per invoice; the "already paid" register starts empty; handwritten amounts are never auto-applied.
+
+Known limits are included above; the verification log records the failures found during development.
+
+---
+
 ## What I built and how to run it
 
 ### Run it
@@ -141,27 +160,6 @@ Uploaded files are stored as `backend/data/uploads/inv_<id>.pdf` (renamed to the
 | `UPLOAD_RATE_LIMIT` | `30` | Uploads per minute per IP |
 | `CORS_ORIGINS` | localhost:5173 | Comma-separated origins |
 | `VITE_API_URL` | `http://localhost:8000` | Frontend → backend base URL |
-
----
-
-## Assumptions I made
-
-- **English-language invoices only.** GBP + 20% VAT assumed for ambiguity handling; EUR/USD detection works from symbols.
-- **OCR is available but not perfect.** A true image-only PDF fixture (`09_raster_scan.pdf`) is read through Tesseract and always flagged for review. The "scan-style" fixtures (02, 06) are synthetic PDFs with embedded text plus visual noise — they test parser robustness, not OCR. Real OCR errors are expected; OCR-derived values are flagged rather than called safe.
-- **Handwritten amounts are never trusted.** They are detected by keywords and flagged; the values are not interpreted.
-- **Heuristic parser, not a general OCR model.** It handles labelled fields and simple line-item tables. Highly custom layouts, multi-column tables or unusual date formats will be flagged (or misread) and need a human. See the verification log for observed failures.
-- **Prompt-injection defence is a regex check plus explicit system/user instructions** telling the AI that document text is untrusted, not a hardened sandbox. Treat AI output as untrusted.
-- **Source highlighting uses text search.** It works for PDFs with a text layer; image uploads show the picture but no boxes.
-- **No authentication, SSO or role separation** in the demo. The `actor` is supplied by the client. Production must add identity and access control.
-- **SQLite is for demo volume.** For hundreds/week with multiple app instances, use a managed DB and object storage.
-- **Cost:** local mode is free. With an AI key, expect roughly 1–3 image calls per invoice; at hundreds of invoices/week this is usually a few dollars per month at mini-model pricing. Use `AI_ONLY_WHEN_UNCERTAIN=true` to reduce calls. Confirm current provider pricing before rollout.
-- **No payment-system write-back.** Export JSON/CSV only; the import format must be confirmed with the council.
-
-- **Smaller assumptions:** amounts rounded to 2 decimals with a 0.01 tolerance; one supplier per invoice; the "already paid" register starts empty; handwritten amounts are never auto-applied.
-
-Known limits are included above; the verification log records the failures found during development.
-
-Full list with rationale: [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIONS.md).
 
 ---
 

@@ -1,4 +1,4 @@
-# Invoice Reader: Ajith
+# The Invoice That Almost Got Paid: Kuppam Ajith
 
 An AI-assisted invoice-reading tool for a council accounts team. Upload a PDF or scan, see the extracted fields **with the source text and page highlighted**, and get a clear verdict: **Safe to approve** or **Needs review**. The tool also detects duplicate invoices — the failure that prompted the project.
 
@@ -12,22 +12,20 @@ See also: [PLAN.md](PLAN.md) · [Questions & Assumptions](QUESTIONS_AND_ASSUMPTI
 
 A city council's accounts team receives hundreds of supplier invoices a week as PDFs and scans. Staff retype them into the payment system, and mistakes slip through; last month one invoice was paid twice. The council wants a small web tool that uses AI to read an invoice and produce structured data a clerk can trust — vendor, invoice number, dates, line items and totals — and can clearly see what is safe to approve and what needs a human look.
 
-## Questions I asked (and the answers), and questions I'd still ask
+## Questions I asked
 
-The council did not answer these before I built the prototype, so I made explicit assumptions and carried on. The full 14-question table — why each matters, the assumption used, and what changes if the answer differs — is in [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIONS.md).
+1. Can I get some sample invoices so that I can understand what I need to work with?
+2. Which fields must be extracted from the invoice?
+3. Are there multi-invoice PDFs, or one invoice per file?
+4. Which council-specific fields matter? Are these printed on the invoice, or added by the clerk?
+5. Is there a record of previously paid invoices (supplier + invoice number + amount) I can check new ones against for duplicates?
+6. What checks must an invoice pass before a clerk can approve it without worry?
+7. Where can data be processed? Can I use a cloud LLM or must everything stay on-prem?
+8. Any data-residency or supplier-security requirements I need to keep an eye for?
+9. What is the userbase for the application?
+10. What exact Structure data are you expecting (JSON/CSV/Grid)?
 
-| Question | Assumption used in the prototype |
-|---|---|
-| Which payment system and import format? | Generic JSON + CSV export; no write-back |
-| Which country, currency, tax regime? | UK, GBP, 20% VAT; EUR/USD detected from symbols; day-first dates with ambiguity flags |
-| Can invoice data go to a third-party AI API? | Local by default; vision is opt-in; no external calls without a key |
-| Is duplicate detection needed against the paid register? | Fingerprint ledger plus a seedable paid-invoice register (starts empty) |
-| What is the approval workflow / roles? | One clerk; ≥£5,000 needs review; override requires a note; no roles yet |
-| Is an audit trail required / retention? | SQLite events with actor and UTC timestamp; no retention policy yet |
-| Languages, vendors, standard templates? | English only; no vendor-specific templates |
-| Volumes and cost ceiling? | Hundreds/week; local mode by default; AI opt-in |
-
-**Questions I'd still ask:** the payment system's exact import schema and required fields; an export of the real paid-invoice register; data-protection/retention rules for supplier bank details; whether two-person approval is required above a value threshold; the true invoice mix (scans vs text, languages, credit notes); and the acceptable false-"safe" rate, agreed with the council.
+Full detail — why each question matters and the assumption I used instead — is in [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIONS.md).
 
 ---
 
@@ -59,7 +57,7 @@ Open <http://localhost:5173>. The frontend calls `http://localhost:8000` by defa
 
 ### OCR and AI extraction
 
-- **OCR:** Tesseract 5.5.3 is installed at `C:\Program Files\Tesseract-OCR\tesseract.exe` and has been added to your **user PATH** (new terminals will see `tesseract`). The app also auto-detects it and overrides via `TESSERACT_CMD`; tune layout mode with `TESSERACT_PSM` (default `6`). Check `GET /api/health` for `ocr_available`.
+- **OCR:** Tesseract 5.5.3 is used.The app auto-detects it and overrides via `TESSERACT_CMD`; tune layout mode with `TESSERACT_PSM` (default `6`). Check `GET /api/health` for `ocr_available`.
 - **AI (currently configured for Groq):** `.env` uses `INVOICE_AI_BASE_URL=https://api.groq.com/openai/v1` and `INVOICE_AI_MODEL=qwen/qwen3.8-27b`, which accepts page images. The backend loads `.env` automatically. A `User-Agent` header is sent because Groq's Cloudflare layer rejects requests without one. Any OpenAI-compatible endpoint works (OpenAI, OpenRouter, Together, vLLM); set the matching base URL, model and key. With a key, invoice pages and the text layer are read by the AI **and** the deterministic local parser; disagreements force review. Model confidence is never used. `AI_ONLY_WHEN_UNCERTAIN=true` calls AI only for flagged invoices. With no key, extraction is fully local.
 
 ## How I checked it works
@@ -193,4 +191,3 @@ Full list with rationale: [QUESTIONS_AND_ASSUMPTIONS.md](QUESTIONS_AND_ASSUMPTIO
 
 ## Demo: <link to a 3–5 minute video>
 
-No public deployment or screen recording is linked yet. Run it locally with the steps above and open <http://localhost:8000>. A 3–5 minute walkthrough: (1) upload a clean invoice → green "Safe to approve" / "Approve invoice"; (2) upload a flagged scan or injection attempt → amber "Needs review" with the reasons; (3) show the override reason and the approval audit; (4) show a duplicate being blocked; (5) export JSON/CSV. Add the recording or live link here when available.

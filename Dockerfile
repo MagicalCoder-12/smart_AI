@@ -1,15 +1,28 @@
 # Build from the repository root:
 #   docker build -t invoice-reader .
 #   docker run -p 8000:8000 -v invoice-data:/app/data invoice-reader
-FROM python:3.12-slim
+#
+# Stage 1: build the React app
+FROM node:22-slim AS frontend-build
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
 
+# Stage 2: runtime (FastAPI + built frontend + Tesseract OCR)
+FROM python:3.12-slim
 WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tesseract-ocr \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir -r /app/backend/requirements.txt
 
 COPY backend /app/backend
-COPY frontend/dist /app/frontend/dist
+COPY --from=frontend-build /app/frontend/dist /app/frontend/dist
 
 ENV DATA_DIR=/app/data \
     DATABASE_PATH=/app/data/invoices.db \
